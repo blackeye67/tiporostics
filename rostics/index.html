@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROSTIC'S · Главная</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ROSTIC'S</a>
+            <!-- УБРАТЬ ссылку на админку из навигации для обычных пользователей -->
+<nav class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Корзина (<span id="cartCount">0</span>)</a>
+    <!-- УДАЛИТЬ эту строку: <a href="admin.html"><i class="fas fa-cog"></i> Админ</a> -->
+</nav>
+        </div>
+    </header>
+
+    <!-- Навигация по категориям -->
+    <div class="page-nav">
+        <div class="container">
+            <a href="novelties.html">Новинки</a>
+            <a href="burgers.html">Бургеры</a>
+            <a href="rolls.html">Роллы</a>
+            <a href="combos.html">Комбо</a>
+            <a href="baskets.html">Баскеты</a>
+            <a href="chicken.html">Курица</a>
+            <a href="potatoes.html">Картофель</a>
+            <a href="drinks.html">Напитки</a>
+        </div>
+    </div>
+
+    <!-- Главная страница с приветствием и ссылками на категории -->
+    <main>
+        <div class="container">
+            <div class="page-head">
+                <h1>Добро пожаловать в ROSTIC'S</h1>
+            </div>
+            
+            <div class="categories-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin: 40px 0;">
+                <a href="novelties.html" class="category-card" style="background: white; border-radius: 40px; padding: 30px; text-align: center; text-decoration: none; color: #2d1b0e; box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);">
+                    <i class="fas fa-crown" style="font-size: 3rem; color: #c60b0b; margin-bottom: 15px;"></i>
+                    <h2>Новинки</h2>
+                </a>
+                <a href="burgers.html" class="category-card" style="background: white; border-radius: 40px; padding: 30px; text-align: center; text-decoration: none; color: #2d1b0e; box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);">
+                    <i class="fas fa-burger" style="font-size: 3rem; color: #c60b0b; margin-bottom: 15px;"></i>
+                    <h2>Бургеры</h2>
+                </a>
+                <a href="rolls.html" class="category-card" style="background: white; border-radius: 40px; padding: 30px; text-align: center; text-decoration: none; color: #2d1b0e; box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);">
+                    <i class="fas fa-utensils" style="font-size: 3rem; color: #c60b0b; margin-bottom: 15px;"></i>
+                    <h2>Роллы</h2>
+                </a>
+                <a href="combos.html" class="category-card" style="background: white; border-radius: 40px; padding: 30px; text-align: center; text-decoration: none; color: #2d1b0e; box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);">
+                    <i class="fas fa-star" style="font-size: 3rem; color: #c60b0b; margin-bottom: 15px;"></i>
+                    <h2>Комбо</h2>
+                </a>
+                <a href="baskets.html" class="category-card" style="background: white; border-radius: 40px; padding: 30px; text-align: center; text-decoration: none; color: #2d1b0e; box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);">
+                    <i class="fas fa-basket-shopping" style="font-size: 3rem; color: #c60b0b; margin-bottom: 15px;"></i>
+                    <h2>Баскеты</h2>
+                </a>
+                <a href="chicken.html" class="category-card" style="background: white; border-radius: 40px; padding: 30px; text-align: center; text-decoration: none; color: #2d1b0e; box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);">
+                    <i class="fas fa-fire" style="font-size: 3rem; color: #c60b0b; margin-bottom: 15px;"></i>
+                    <h2>Курица</h2>
+                </a>
+                <a href="potatoes.html" class="category-card" style="background: white; border-radius: 40px; padding: 30px; text-align: center; text-decoration: none; color: #2d1b0e; box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);">
+                    <i class="fas fa-potato" style="font-size: 3rem; color: #c60b0b; margin-bottom: 15px;"></i>
+                    <h2>Картофель</h2>
+                </a>
+                <a href="drinks.html" class="category-card" style="background: white; border-radius: 40px; padding: 30px; text-align: center; text-decoration: none; color: #2d1b0e; box-shadow: 0 15px 25px -10px rgba(0,0,0,0.15);">
+                    <i class="fas fa-mug-hot" style="font-size: 3rem; color: #c60b0b; margin-bottom: 15px;"></i>
+                    <h2>Напитки</h2>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-info-circle"></i> Полные условия программы лояльности</p>
+            <hr style="margin: 20px 0; border: 1px dashed #b68b70;">
+            <p>© ROSTIC'S, 2025 · данные хранятся в браузере</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        // Обновление счетчика корзины
+        document.addEventListener('DOMContentLoaded', () => {
+            window.utils.updateCartCount();
+        });
+    </script>
+</body>
+</html>

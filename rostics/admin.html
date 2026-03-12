@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROSTIC'S · Админ-панель</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        /* Дополнительные стили для админки */
+        .add-form {
+            background: #fec72e;
+            margin-bottom: 30px;
+        }
+        .category-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            background: #2d1b0e;
+            color: #fec72e;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .category-btn.active {
+            background: #c60b0b;
+            color: white;
+        }
+        .image-preview {
+            width: 100%;
+            height: 100px;
+            border-radius: 20px;
+            margin: 10px 0;
+            object-fit: cover;
+            border: 2px dashed #c60b0b;
+        }
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border-radius: 60px;
+            border: 3px solid #fec72e;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 0 #b6732c;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #c60b0b;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 60px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .close-btn {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #c60b0b;
+        }
+        .import-export {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ROSTIC'S</a>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i> Корзина (<span id="cartCount">0</span>)</a>
+                <a href="admin.html" class="active"><i class="fas fa-cog"></i> Админ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-head">
+            <h1><i class="fas fa-user-cog"></i> Панель администратора</h1>
+        </div>
+        
+        <!-- Статистика -->
+        <div class="container">
+            <div class="stats-bar" id="statsContainer"></div>
+        </div>
+
+        <!-- Поиск и фильтры -->
+        <div class="container">
+            <input type="text" class="search-box" id="searchInput" placeholder="🔍 Поиск товаров...">
+            
+            <div class="category-selector" id="categoryFilter">
+                <button class="category-btn active" data-cat="all">Все товары</button>
+                <button class="category-btn" data-cat="novelties">Новинки</button>
+                <button class="category-btn" data-cat="burgers">Бургеры</button>
+                <button class="category-btn" data-cat="rolls">Роллы</button>
+                <button class="category-btn" data-cat="combos">Комбо</button>
+                <button class="category-btn" data-cat="baskets">Баскеты</button>
+                <button class="category-btn" data-cat="chicken">Курица</button>
+                <button class="category-btn" data-cat="potatoes">Картофель</button>
+                <button class="category-btn" data-cat="drinks">Напитки</button>
+            </div>
+        </div>
+
+        <!-- Импорт/Экспорт -->
+        <div class="container import-export">
+            <button class="btn" onclick="exportData()"><i class="fas fa-download"></i> Экспорт</button>
+            <button class="btn" onclick="document.getElementById('importFile').click()">
+                <i class="fas fa-upload"></i> Импорт
+            </button>
+            <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+            <button class="btn btn-danger" onclick="resetToDefault()">
+                <i class="fas fa-undo"></i> Сброс
+            </button>
+        </div>
+
+        <!-- Основная админ-панель -->
+        <div class="admin-panel" id="adminContainer"></div>
+    </main>
+
+    <!-- Модальное окно для добавления/редактирования -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">➕ Добавить товар</h2>
+            
+            <input type="hidden" id="editId">
+            
+            <label>Название товара:</label>
+            <input type="text" id="productName" placeholder="Например: Маэстро Бургер" required>
+            
+            <label>Цена (₽):</label>
+            <input type="number" id="productPrice" placeholder="544" required>
+            
+            <label>Описание:</label>
+            <textarea id="productDesc" placeholder="Описание товара..." rows="3"></textarea>
+            
+            <label>Категория:</label>
+            <select id="productCategory">
+                <option value="novelties">Новинки</option>
+                <option value="burgers">Бургеры</option>
+                <option value="rolls">Роллы</option>
+                <option value="combos">Комбо</option>
+                <option value="baskets">Баскеты</option>
+                <option value="chicken">Курица</option>
+                <option value="potatoes">Картофель</option>
+                <option value="drinks">Напитки</option>
+            </select>
+            
+            <label>URL изображения (необязательно):</label>
+            <input type="url" id="productImage" placeholder="https://example.com/image.jpg" onchange="previewImage(this.value)">
+            <img id="imagePreview" class="image-preview" style="display: none;" alt="Превью">
+            
+            <div class="flex-row">
+                <label>
+                    <input type="checkbox" id="productInStock" checked> В наличии
+                </label>
+                <label>
+                    <input type="checkbox" id="productNovelty"> Новинка
+                </label>
+            </div>
+            
+            <button class="btn" onclick="saveProduct()" style="width: 100%; margin-top: 20px;">
+                <i class="fas fa-save"></i> Сохранить
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-info-circle"></i> Полные условия программы лояльности</p>
+            <hr style="margin: 20px 0; border: 1px dashed #b68b70;">
+            <p>© ROSTIC'S, 2025 · данные хранятся в браузере</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== ГЛОБАЛЬНЫЕ ДАННЫЕ ==========
+        let menuData = {
+            novelties: [
+                { id: 'n1', name: 'Азия Бургер', price: 329, desc: 'Острый азиатский бургер с соусом том ям', image: '', category: 'novelties', inStock: true, novelty: true },
+                { id: 'n2', name: 'Ягодный Глинтвейн', price: 149, desc: 'Безалкогольный глинтвейн с ягодами', image: '', category: 'novelties', inStock: true, novelty: true }
+            ],
+            burgers: [
+                { id: 'b1', name: 'Маэстро Бургер Блю Чиз', price: 544, desc: 'Говяжья котлета, сыр с плесенью, карамелизированный лук', image: '', category: 'burgers', inStock: true, novelty: false },
+                { id: 'b2', name: 'Маэстро Чиз Бургер', price: 523, desc: 'Двойная порция сыра чеддер, говяжья котлета', image: '', category: 'burgers', inStock: true, novelty: false },
+                { id: 'b3', name: 'Чикен Бургер', price: 289, desc: 'Куриная котлета, салат, соус цезарь', image: '', category: 'burgers', inStock: true, novelty: true }
+            ],
+            rolls: [
+                { id: 'r1', name: 'Азия Ролл с креветками', price: 361, desc: 'Рис, креветка темпура, огурец, соус спайси', image: '', category: 'rolls', inStock: true, novelty: true },
+                { id: 'r2', name: 'Азия Ролл с курицей', price: 293, desc: 'Рис, курица терияки, омлет, огурец', image: '', category: 'rolls', inStock: true, novelty: false },
+                { id: 'r3', name: 'Филадельфия', price: 459, desc: 'Лосось, сыр креметте, огурец', image: '', category: 'rolls', inStock: true, novelty: false }
+            ],
+            combos: [
+                { id: 'c1', name: '2 Азиатских Ролла с креветками', price: 650, desc: 'Два ролла с креветкой и напиток', image: '', category: 'combos', inStock: true, novelty: true },
+                { id: 'c2', name: '2 Азиатских Бургера', price: 578, desc: 'Два бургера и картофель фри', image: '', category: 'combos', inStock: true, novelty: true }
+            ],
+            baskets: [
+                { id: 'bs1', name: 'Баскет 11 Острых', price: 793, desc: '11 Крылышек + 11 Наггетсов', image: '', category: 'baskets', inStock: true, novelty: false },
+                { id: 'bs2', name: 'Домашний Баскет', price: 1062, desc: 'Стрипсы, наггетсы, крылья, картофель', image: '', category: 'baskets', inStock: true, novelty: false }
+            ],
+            chicken: [
+                { id: 'ch1', name: 'Дабл Чикен оригинальный', price: 326, desc: 'Двойная порция куриного филе в панировке', image: '', category: 'chicken', inStock: true, novelty: false },
+                { id: 'ch2', name: 'Острые Крылышки', price: 222, desc: '6 острых куриных крылышек', image: '', category: 'chicken', inStock: true, novelty: false }
+            ],
+            potatoes: [
+                { id: 'p1', name: 'Сырные палочки', price: 160, desc: '4 сырные палочки моцарелла', image: '', category: 'potatoes', inStock: true, novelty: false },
+                { id: 'p2', name: 'Креветки', price: 217, desc: 'Жареные креветки в панировке', image: '', category: 'potatoes', inStock: true, novelty: true },
+                { id: 'p3', name: 'Картофель Фри', price: 94, desc: 'Стандартная порция', image: '', category: 'potatoes', inStock: true, novelty: false },
+                { id: 'p4', name: 'Картофель по-деревенски', price: 102, desc: 'С чесноком и зеленью', image: '', category: 'potatoes', inStock: true, novelty: false }
+            ],
+            drinks: [
+                { id: 'd1', name: 'Кофе Капучино', price: 98, desc: 'Классический капучино', image: '', category: 'drinks', inStock: true, novelty: false },
+                { id: 'd2', name: 'Чай Черный', price: 114, desc: 'Черный чай с бергамотом', image: '', category: 'drinks', inStock: true, novelty: false }
+            ]
+        };
+
+        const categoryTitles = {
+            novelties: 'Новинки', burgers: 'Бургеры', rolls: 'Роллы', combos: 'Комбо',
+            baskets: 'Баскеты', chicken: 'Курица', potatoes: 'Картофель', drinks: 'Напитки'
+        };
+
+        // Текущая категория для фильтра
+        let currentFilter = 'all';
+        let searchTerm = '';
+
+        // ========== ЗАГРУЗКА ДАННЫХ ==========
+        function loadData() {
+            const saved = localStorage.getItem('rosticsAdminData');
+            if (saved) {
+                try {
+                    menuData = JSON.parse(saved);
+                } catch (e) {
+                    console.error('Ошибка загрузки данных');
+                }
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('rosticsAdminData', JSON.stringify(menuData));
+            updateStats();
+            renderAdmin();
+        }
+
+        // ========== СТАТИСТИКА ==========
+        function updateStats() {
+            const statsContainer = document.getElementById('statsContainer');
+            let totalProducts = 0;
+            let totalStock = 0;
+            let totalValue = 0;
+            
+            for (let cat in menuData) {
+                totalProducts += menuData[cat].length;
+                menuData[cat].forEach(item => {
+                    if (item.inStock) totalStock++;
+                    totalValue += item.price * (item.inStock ? 1 : 0);
+                });
+            }
+            
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${totalProducts}</div>
+                    <div>Всего товаров</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalStock}</div>
+                    <div>В наличии</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalProducts - totalStock}</div>
+                    <div>Нет в наличии</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalValue} ₽</div>
+                    <div>Общая стоимость</div>
+                </div>
+            `;
+        }
+
+        // ========== ОТРИСОВКА АДМИНКИ ==========
+        function renderAdmin() {
+            const container = document.getElementById('adminContainer');
+            
+            // Кнопка добавления
+            let html = `
+                <div class="admin-card add-form" onclick="openAddModal()" style="cursor: pointer;">
+                    <h3><i class="fas fa-plus-circle"></i> Добавить новый товар</h3>
+                    <p>Нажмите, чтобы добавить товар</p>
+                </div>
+            `;
+            
+            // Сетка товаров
+            html += `<div class="admin-grid">`;
+            
+            for (let cat in menuData) {
+                menuData[cat].forEach(item => {
+                    // Фильтрация по категории и поиску
+                    if (currentFilter !== 'all' && currentFilter !== cat) return;
+                    if (searchTerm && !item.name.toLowerCase().includes(searchTerm.toLowerCase())) return;
+                    
+                    const catTitle = categoryTitles[cat] || cat;
+                    
+                    html += `
+                        <div class="admin-card" data-id="${item.id}" data-category="${cat}">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <strong style="font-size: 1.2rem;">${item.name}</strong>
+                                <span style="background: ${item.inStock ? '#4CAF50' : '#f44336'}; color: white; padding: 5px 10px; border-radius: 30px; font-size: 0.8rem;">
+                                    ${item.inStock ? 'В наличии' : 'Нет'}
+                                </span>
+                            </div>
+                            <div style="color: #c60b0b; font-weight: 800; font-size: 1.3rem; margin: 10px 0;">
+                                ${item.price} ₽
+                            </div>
+                            <div style="color: #6b4f38; font-size: 0.9rem; margin-bottom: 10px;">
+                                ${item.desc || 'Нет описания'}
+                            </div>
+                            <div style="background: #f9f6f2; padding: 8px; border-radius: 30px; margin: 10px 0; text-align: center;">
+                                ${catTitle} ${item.novelty ? '✨ Новинка' : ''}
+                            </div>
+                            ${item.image ? `<img src="${item.image}" style="width: 100%; height: 80px; object-fit: cover; border-radius: 20px; margin: 10px 0;">` : ''}
+                            
+                            <div class="flex-row" style="justify-content: space-between; margin-top: 15px;">
+                                <button class="btn" onclick="openEditModal('${item.id}')" style="flex: 1;">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteProduct('${item.id}')" style="flex: 1;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        // ========== МОДАЛЬНОЕ ОКНО ==========
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = '➕ Добавить товар';
+            document.getElementById('editId').value = '';
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productDesc').value = '';
+            document.getElementById('productCategory').value = 'burgers';
+            document.getElementById('productImage').value = '';
+            document.getElementById('productInStock').checked = true;
+            document.getElementById('productNovelty').checked = false;
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function openEditModal(id) {
+            // Найти товар по ID
+            let product = null;
+            for (let cat in menuData) {
+                const found = menuData[cat].find(p => p.id === id);
+                if (found) {
+                    product = found;
+                    break;
+                }
+            }
+            
+            if (!product) return;
+            
+            document.getElementById('modalTitle').textContent = '✏️ Редактировать товар';
+            document.getElementById('editId').value = product.id;
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productDesc').value = product.desc || '';
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productImage').value = product.image || '';
+            document.getElementById('productInStock').checked = product.inStock;
+            document.getElementById('productNovelty').checked = product.novelty || false;
+            
+            if (product.image) {
+                previewImage(product.image);
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+            
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function previewImage(url) {
+            const preview = document.getElementById('imagePreview');
+            if (url) {
+                preview.src = url;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // ========== СОХРАНЕНИЕ ТОВАРА ==========
+        function saveProduct() {
+            const id = document.getElementById('editId').value;
+            const name = document.getElementById('productName').value.trim();
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const desc = document.getElementById('productDesc').value.trim();
+            const category = document.getElementById('productCategory').value;
+            const image = document.getElementById('productImage').value.trim();
+            const inStock = document.getElementById('productInStock').checked;
+            const novelty = document.getElementById('productNovelty').checked;
+            
+            if (!name) {
+                alert('Введите название товара');
+                return;
+            }
+            
+            if (isNaN(price) || price <= 0) {
+                alert('Введите корректную цену');
+                return;
+            }
+            
+            if (id) {
+                // Редактирование
+                for (let cat in menuData) {
+                    const index = menuData[cat].findIndex(p => p.id === id);
+                    if (index !== -1) {
+                        const oldCategory = menuData[cat][index].category;
+                        
+                        // Если категория изменилась
+                        if (oldCategory !== category) {
+                            // Удалить из старой категории
+                            const product = menuData[cat][index];
+                            menuData[cat].splice(index, 1);
+                            // Добавить в новую
+                            product.name = name;
+                            product.price = price;
+                            product.desc = desc;
+                            product.category = category;
+                            product.image = image;
+                            product.inStock = inStock;
+                            product.novelty = novelty;
+                            menuData[category].push(product);
+                        } else {
+                            // Обновить в текущей категории
+                            menuData[cat][index].name = name;
+                            menuData[cat][index].price = price;
+                            menuData[cat][index].desc = desc;
+                            menuData[cat][index].image = image;
+                            menuData[cat][index].inStock = inStock;
+                            menuData[cat][index].novelty = novelty;
+                        }
+                        break;
+                    }
+                }
+            } else {
+                // Создание нового товара
+                const newId = category + '_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+                const newProduct = {
+                    id: newId,
+                    name,
+                    price,
+                    desc,
+                    image,
+                    category,
+                    inStock,
+                    novelty
+                };
+                
+                if (!menuData[category]) {
+                    menuData[category] = [];
+                }
+                
+                menuData[category].push(newProduct);
+            }
+            
+            saveData();
+            closeModal();
+        }
+
+        // ========== УДАЛЕНИЕ ТОВАРА ==========
+        function deleteProduct(id) {
+            if (!confirm('Вы уверены, что хотите удалить товар?')) return;
+            
+            for (let cat in menuData) {
+                menuData[cat] = menuData[cat].filter(p => p.id !== id);
+            }
+            
+            saveData();
+        }
+
+        // ========== ФИЛЬТРАЦИЯ ==========
+        function filterByCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            renderAdmin();
+        }
+
+        // ========== ПОИСК ==========
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                searchTerm = e.target.value;
+                renderAdmin();
+            });
+        }
+
+        // ========== ЭКСПОРТ/ИМПОРТ ==========
+        function exportData() {
+            const dataStr = JSON.stringify(menuData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'rostics_backup.json';
+            a.click();
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    menuData = data;
+                    saveData();
+                    alert('Данные импортированы успешно!');
+                } catch (err) {
+                    alert('Ошибка импорта: неверный формат файла');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetToDefault() {
+            if (confirm('Сбросить все данные к исходным? Это действие нельзя отменить.')) {
+                localStorage.removeItem('rosticsAdminData');
+                location.reload();
+            }
+        }
+
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            updateStats();
+            renderAdmin();
+            setupSearch();
+            
+            // Обработчики фильтров
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterByCategory(btn.dataset.cat);
+                });
+            });
+            
+            // Обновление счетчика корзины
+            const cart = JSON.parse(localStorage.getItem('rosticsCart')) || [];
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        });
+
+        // Закрытие модального окна по клику вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROSTIC'S · Корзина</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ROSTIC'S</a>
+           <!-- УБРАТЬ ссылку на админку из навигации -->
+<nav class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+    <a href="cart.html" class="active"><i class="fas fa-shopping-cart"></i> Корзина (<span id="cartCount">0</span>)</a>
+    <!-- УДАЛИТЬ: <a href="admin.html"><i class="fas fa-cog"></i> Админ</a> -->
+</nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-head">
+            <h1><i class="fas fa-shopping-cart"></i> Корзина</h1>
+        </div>
+        <div class="cart-container" id="cartContainer"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-info-circle"></i> Полные условия программы лояльности</p>
+            <hr style="margin: 20px 0; border: 1px dashed #b68b70;">
+            <p>© ROSTIC'S, 2025 · данные хранятся в браузере</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

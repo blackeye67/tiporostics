@@ -1,0 +1,126 @@
+.back-btn {
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.cart-items {
+    padding: 16px;
+}
+
+.cart-item {
+    background: white;
+    border-radius: 30px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid #fec72e;
+}
+
+.cart-item-image {
+    width: 60px;
+    height: 60px;
+    background: #fef0e0;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #c60b0b;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-name {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.cart-item-price {
+    color: #c60b0b;
+    font-weight: 800;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-quantity-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: #fec72e;
+    font-weight: 800;
+    font-size: 1.2rem;
+    box-shadow: 0 3px 0 #b6732c;
+}
+
+.cart-quantity {
+    font-weight: 600;
+    min-width: 25px;
+    text-align: center;
+}
+
+.cart-summary {
+    background: white;
+    border-radius: 30px;
+    padding: 20px;
+    margin: 16px;
+    border: 3px solid #fec72e;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.summary-total {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #c60b0b;
+}
+
+.checkout-btn {
+    background: #c60b0b;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 15px;
+    width: 100%;
+    margin-top: 15px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 0 #7f0707;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-cart i {
+    font-size: 4rem;
+    color: #c60b0b;
+    margin-bottom: 20px;
+}
+
+.continue-btn {
+    background: #fec72e;
+    padding: 15px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #2d1b0e;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 20px;
+    box-shadow: 0 5px 0 #b6732c;
+}

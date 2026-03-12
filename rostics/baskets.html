@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROSTIC'S · Баскеты</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">ROSTIC'S</a>
+            <!-- УБРАТЬ ссылку на админку из навигации -->
+<nav class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+    <a href="cart.html" class="active"><i class="fas fa-shopping-cart"></i> Корзина (<span id="cartCount">0</span>)</a>
+    <!-- УДАЛИТЬ: <a href="admin.html"><i class="fas fa-cog"></i> Админ</a> -->
+</nav>
+        </div>
+    </header>
+
+    <div class="page-nav">
+        <div class="container">
+            <a href="novelties.html">Новинки</a>
+            <a href="burgers.html">Бургеры</a>
+            <a href="rolls.html">Роллы</a>
+            <a href="combos.html">Комбо</a>
+            <a href="baskets.html" class="active">Баскеты</a>
+            <a href="chicken.html">Курица</a>
+            <a href="potatoes.html">Картофель</a>
+            <a href="drinks.html">Напитки</a>
+        </div>
+    </div>
+
+    <main>
+        <div class="page-head">
+            <h1><i class="fas fa-basket-shopping"></i> Баскеты</h1>
+        </div>
+        
+        <div class="category-wrapper">
+            <div class="category-block">
+                <div class="category-title">
+                    <i class="fas fa-basket-shopping"></i> Баскеты
+                </div>
+                <div class="category-grid" id="productsContainer"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-info-circle"></i> Полные условия программы лояльности</p>
+            <hr style="margin: 20px 0; border: 1px dashed #b68b70;">
+            <p>© ROSTIC'S, 2025 · данные хранятся в браузере</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        const baskets = [
+            { id: 'bs1', name: 'Баскет 11 Острых', price: 793, desc: '11 Крылышек + 11 Наггетсов', inStock: true, novelty: false },
+            { id: 'bs2', name: 'Домашний Баскет', price: 1062, desc: 'Стрипсы, наггетсы, крылья, картофель', inStock: true, novelty: false },
+            { id: 'bs3', name: 'Баскет Микс', price: 599, desc: 'Наггетсы, сырные палочки, картофель', inStock: true, novelty: true },
+            { id: 'bs4', name: 'Большой Баскет', price: 1499, desc: 'Ассорти из курицы и закусок', inStock: false, novelty: false }
+        ];
+
+        function renderProducts() {
+            const container = document.getElementById('productsContainer');
+            
+            container.innerHTML = baskets.map(item => {
+                const soldOutClass = item.inStock ? '' : 'sold-out';
+                const disableAttr = item.inStock ? '' : 'disabled';
+                const soldOutBadge = item.inStock ? '' : '<span class="soldout-badge"><i class="fas fa-ban"></i> РАСПРОДАНО</span>';
+                const newBadge = item.novelty && item.inStock ? '<span class="new-badge">НОВИНКА</span>' : '';
+                
+                return `
+                    <div class="product-item ${soldOutClass}">
+                        <div class="image-placeholder">
+                            <i class="fas fa-basket-shopping"></i>
+                        </div>
+                        <div class="product-info">
+                            ${!item.inStock ? soldOutBadge : ''}
+                            ${item.novelty && item.inStock ? newBadge : ''}
+                            <div class="product-name">${item.name}</div>
+                            <div class="product-desc">${item.desc}</div>
+                            <div class="title-row">
+                                <span class="product-price">${item.price} ₽</span>
+                            </div>
+                            <button class="btn-cart" onclick='window.utils.addToCart(${JSON.stringify(item)})' ${disableAttr}>
+                                <i class="fas fa-cart-plus"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            window.utils.updateCartCount();
+        });
+    </script>
+</body>
+</html>

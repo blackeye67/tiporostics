@@ -1,0 +1,74 @@
+/* Стили для главной страницы */
+.home-banner {
+    background: linear-gradient(135deg, #c60b0b, #f9b216);
+    color: white;
+    padding: 30px 20px;
+    margin: 16px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 0 #b6732c;
+}
+
+.home-banner h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.home-banner p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+.featured-section {
+    margin: 30px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.view-all {
+    color: #c60b0b;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.quick-action {
+    background: white;
+    border-radius: 20px;
+    padding: 12px 5px;
+    text-align: center;
+    text-decoration: none;
+    color: #2d1b0e;
+    border: 2px solid #fec72e;
+}
+
+.quick-action i {
+    font-size: 1.5rem;
+    color: #c60b0b;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.quick-action span {
+    font-size: 0.8rem;
+    font-weight: 600;
+}

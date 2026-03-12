@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ROSTIC'S · Мобильная версия</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/mobile-common.css">
+    <link rel="stylesheet" href="css/mobile-home.css">
+</head>
+<body>
+    <!-- Верхняя шапка -->
+    <header class="mobile-header">
+        <a href="index.html" class="mobile-logo">ROSTIC'S</a>
+        <a href="cart.html" class="mobile-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+        </a>
+    </header>
+
+    <!-- Поиск -->
+    <div class="search-section">
+        <input type="text" class="search-input" placeholder="🔍 Поиск блюд..." id="searchInput">
+    </div>
+
+    <!-- Категории (горизонтальный скролл) -->
+    <div class="categories-scroll">
+        <a href="pages/novelties.html" class="category-chip">
+            <i class="fas fa-crown"></i> Новинки
+        </a>
+        <a href="pages/burgers.html" class="category-chip">
+            <i class="fas fa-burger"></i> Бургеры
+        </a>
+        <a href="pages/rolls.html" class="category-chip">
+            <i class="fas fa-utensils"></i> Роллы
+        </a>
+        <a href="pages/combos.html" class="category-chip">
+            <i class="fas fa-star"></i> Комбо
+        </a>
+        <a href="pages/baskets.html" class="category-chip">
+            <i class="fas fa-basket-shopping"></i> Баскеты
+        </a>
+        <a href="pages/chicken.html" class="category-chip">
+            <i class="fas fa-fire"></i> Курица
+        </a>
+        <a href="pages/potatoes.html" class="category-chip">
+            <i class="fas fa-potato"></i> Картофель
+        </a>
+        <a href="pages/drinks.html" class="category-chip">
+            <i class="fas fa-mug-hot"></i> Напитки
+        </a>
+    </div>
+
+    <!-- Баннер -->
+    <div class="banner">
+        <h2>ROSTIC'S</h2>
+        <p>Вкусно как дома ❤️</p>
+    </div>
+
+    <!-- Секции с товарами -->
+    <main id="content">
+        <!-- Загружаются через JavaScript -->
+    </main>
+
+    <!-- Нижняя навигация -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="categories.html" class="nav-item">
+            <i class="fas fa-grid-2"></i>
+            <span>Категории</span>
+        </a>
+        <a href="cart.html" class="nav-item">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Корзина</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Профиль</span>
+        </a>
+    </nav>
+
+    <!-- Уведомление -->
+    <div class="toast" id="toast">✅ Товар добавлен в корзину</div>
+
+    <script src="js/mobile-data.js"></script>
+    <script src="js/mobile-common.js"></script>
+    <script src="js/mobile-cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+            updateCartCount();
+            setupSearch();
+        });
+    </script>
+</body>
+</html>

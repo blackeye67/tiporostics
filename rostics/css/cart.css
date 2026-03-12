@@ -1,0 +1,122 @@
+.cart-container {
+    background: white;
+    border-radius: 60px;
+    padding: 32px 36px;
+    margin: 40px 24px;
+    box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2);
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 2px solid #fec72e;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    background: #fef0e0;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #c60b0b;
+    overflow: hidden;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.cart-item-price {
+    font-weight: 800;
+    color: #c60b0b;
+}
+
+.cart-item-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.quantity-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: #fec72e;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #b6732c;
+}
+
+.quantity-btn:hover {
+    background: #fdb714;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #9e5f1e;
+}
+
+.remove-btn {
+    background: #c60b0b;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #7f0707;
+}
+
+.remove-btn:hover {
+    background: #a10808;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #6b0606;
+}
+
+.cart-summary {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9f6f2;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.cart-empty {
+    text-align: center;
+    padding: 60px;
+    font-size: 1.2rem;
+    color: #6b4f38;
+}
+
+@media (max-width: 900px) {
+    .cart-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+    }
+}

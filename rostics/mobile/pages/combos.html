@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комбо · ROSTIC'S</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/mobile-common.css">
+    <link rel="stylesheet" href="../css/mobile-category.css">
+</head>
+<body>
+    <header class="mobile-header">
+        <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h1>Комбо</h1>
+        <a href="../cart.html" class="mobile-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+        </a>
+    </header>
+
+    <div class="category-header">
+        <i class="fas fa-star"></i>
+        <h1>Выгодные комбо</h1>
+    </div>
+
+    <div class="filter-bar">
+        <span class="filter-chip active">Все</span>
+        <span class="filter-chip">По убыванию цены</span>
+        <span class="filter-chip">По возрастанию цены</span>
+        <span class="filter-chip">По алфавиту</span>
+    </div>
+
+    <main>
+        <div class="products-grid" id="productsContainer"></div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="../categories.html" class="nav-item">
+            <i class="fas fa-grid-2"></i>
+            <span>Категории</span>
+        </a>
+        <a href="../cart.html" class="nav-item">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Корзина</span>
+        </a>
+        <a href="../profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Профиль</span>
+        </a>
+    </nav>
+
+    <div class="toast" id="toast">✅ Товар добавлен в корзину</div>
+
+    <script src="../js/mobile-data.js"></script>
+    <script src="../js/mobile-common.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('productsContainer');
+            const products = mobileMenuData.combos;
+            
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    ${!product.inStock ? '<span class="product-badge badge-soldout">Нет в наличии</span>' : 
+                      product.novelty ? '<span class="product-badge badge-new">Новинка</span>' : ''}
+                    <div class="product-image">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-desc">${product.desc}</div>
+                    <div class="product-price">${product.price} ₽</div>
+                    <button class="add-btn" onclick='addToCart(${JSON.stringify(product)})' 
+                        ${!product.inStock ? 'disabled' : ''}>
+                        <i class="fas fa-cart-plus"></i> В корзину
+                    </button>
+                </div>
+            `).join('');
+            
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
